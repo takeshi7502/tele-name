@@ -1,0 +1,21 @@
+[Unit]
+Description=Telename - Telegram Weather Name Updater
+After=network.target
+
+[Service]
+# Bạn đang chạy ở /root nên tạm để root luôn cho đỡ rườm rà
+User=root
+WorkingDirectory=/root/telename
+Environment=PYTHONUNBUFFERED=1
+
+# Nếu KHÔNG dùng virtualenv, chỉ python3 hệ thống:
+ExecStart=/usr/bin/python3 /root/telename/telename.py
+
+# Nếu sau này dùng venv thì đổi thành:
+# ExecStart=/root/telename/.venv/bin/python /root/telename/telename.py
+
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
